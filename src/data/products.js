@@ -1,0 +1,28 @@
+const photo = (id, width = 560) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
+
+export const products = [
+  { id: 'bananas', name: 'Fresh Bananas', unit: '6 pieces', category: 'Fruits', price: 42, originalPrice: 55, image: photo('photo-1571771894821-ce9b6c11b08e'), emoji: '🍌' },
+  { id: 'apples', name: 'Kashmiri Red Apples', unit: '4 pieces', category: 'Fruits', price: 129, originalPrice: 160, image: photo('photo-1560806887-1e4cd0b6cbd6'), emoji: '🍎' },
+  { id: 'oranges', name: 'Nagpur Oranges', unit: '4 pieces', category: 'Fruits', price: 69, originalPrice: 85, image: photo('photo-1547514701-42782101795e'), emoji: '🍊' },
+  { id: 'mangoes', name: 'Alphonso Mangoes', unit: '2 pieces', category: 'Fruits', price: 149, image: photo('photo-1553279768-865429fa0078'), emoji: '🥭' },
+  { id: 'tomatoes', name: 'Farm Fresh Tomatoes', unit: '500 g', category: 'Vegetables', price: 28, originalPrice: 35, image: photo('photo-1546094096-0df4bcaaa337'), emoji: '🍅' },
+  { id: 'potatoes', name: 'Everyday Potatoes', unit: '1 kg', category: 'Vegetables', price: 36, image: photo('photo-1518977676601-b53f82aba655'), emoji: '🥔' },
+  { id: 'onions', name: 'Red Onions', unit: '1 kg', category: 'Vegetables', price: 42, originalPrice: 50, image: photo('photo-1508747703725-719777637510'), emoji: '🧅' },
+  { id: 'avocado', name: 'Creamy Avocado', unit: '1 piece', category: 'Vegetables', price: 89, image: photo('photo-1523049673857-eb18f1d7b578'), emoji: '🥑' },
+  { id: 'milk', name: 'Amul Taaza Milk', unit: '500 ml', category: 'Dairy & Eggs', price: 28, image: photo('photo-1563636619-e9143da7973b'), emoji: '🥛' },
+  { id: 'curd', name: 'Mother Dairy Curd', unit: '400 g', category: 'Dairy & Eggs', price: 38, originalPrice: 45, image: photo('photo-1488477181946-6428a0291777'), emoji: '🥣' },
+  { id: 'eggs', name: 'Farm Fresh Eggs', unit: '6 pieces', category: 'Dairy & Eggs', price: 54, image: photo('photo-1506976785307-8732e854ad03'), emoji: '🥚' },
+  { id: 'paneer', name: 'Malai Paneer', unit: '200 g', category: 'Dairy & Eggs', price: 89, originalPrice: 105, image: photo('photo-1631452180519-c014fe946bc7'), emoji: '🧀' },
+  { id: 'chips', name: "Lay's Classic Chips", unit: '52 g', category: 'Snacks', price: 20, image: photo('photo-1566478989037-eec170784d0b'), emoji: '🍟' },
+  { id: 'biscuits', name: 'Butter Cookies', unit: '120 g', category: 'Snacks', price: 35, originalPrice: 40, image: photo('photo-1558961363-fa8fdf82db35'), emoji: '🍪' },
+  { id: 'maggi', name: 'Maggi Masala Noodles', unit: '2 pack', category: 'Snacks', price: 28, image: photo('photo-1569718212165-3a8278d5f624'), emoji: '🍜' },
+  { id: 'cola', name: 'Coca-Cola', unit: '750 ml', category: 'Beverages', price: 40, image: photo('photo-1554866585-cd94860890b7'), emoji: '🥤' },
+  { id: 'juice', name: 'Real Orange Juice', unit: '1 L', category: 'Beverages', price: 110, originalPrice: 125, image: photo('photo-1600271886742-f049cd451bba'), emoji: '🧃' },
+  { id: 'bread', name: 'Harvest Brown Bread', unit: '400 g', category: 'Bakery', price: 48, image: photo('photo-1598373182133-52452f7691ef'), emoji: '🍞' },
+  { id: 'croissant', name: 'Butter Croissant', unit: '2 pieces', category: 'Bakery', price: 75, originalPrice: 90, image: photo('photo-1555507036-ab1f4038808a'), emoji: '🥐' },
+  { id: 'rice', name: 'Basmati Rice', unit: '1 kg', category: 'Household Essentials', price: 115, image: photo('photo-1586201375761-83865001e31c'), emoji: '🍚' },
+  { id: 'atta', name: 'Aashirvaad Atta', unit: '1 kg', category: 'Household Essentials', price: 62, originalPrice: 70, image: photo('photo-1627485937980-221c88ac04f9'), emoji: '🌾' },
+  { id: 'butter', name: 'Amul Salted Butter', unit: '100 g', category: 'Dairy & Eggs', price: 58, image: photo('photo-1589985270826-4b7bb135bc9d'), emoji: '🧈' },
+  { id: 'soap', name: 'Gentle Bath Soap', unit: '125 g', category: 'Personal Care', price: 42, image: photo('photo-1600857544200-b2f666a9a2ec'), emoji: '🧼' },
+  { id: 'dishwash', name: 'Lemon Dishwash Gel', unit: '500 ml', category: 'Household Essentials', price: 99, image: photo('photo-1585421514284-efb74c2b69ba'), emoji: '🧽' },
+];
