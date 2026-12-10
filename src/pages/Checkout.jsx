@@ -3,18 +3,21 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import Logo from '../components/Logo.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import { apiRequest } from '../api.js';
 
 export default function Checkout() {
   const { items, subtotal, delivery } = useCart();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', phone: '', address: '' });
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   if (!items.length) return <Navigate to="/" replace />;
 
   function update(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
   }
-  function placeOrder(event) {
+  async function placeOrder(event) {
     event.preventDefault();
     const nextErrors = {};
     if (!form.name.trim()) nextErrors.name = 'Please add your name.';
@@ -22,8 +25,24 @@ export default function Checkout() {
     if (form.address.trim().length < 10) nextErrors.address = 'Please enter a complete delivery address.';
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
-    const order = { id: `DASH-${Date.now().toString().slice(-7)}`, customer: form.name.trim(), address: form.address.trim(), items, subtotal, delivery, total: subtotal + delivery };
-    navigate('/order-confirmation', { state: { order } });
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const { order } = await apiRequest('/api/orders', {
+        method: 'POST',
+        body: {
+          customer: form.name.trim(),
+          phone: form.phone,
+          address: form.address.trim(),
+          items: items.map(({ id, quantity }) => ({ id, quantity })),
+        },
+      });
+      navigate('/order-confirmation', { state: { order } });
+    } catch (error) {
+      setSubmitError(error.message);
+    } finally {
+      setSubmitting(false);
+    }
   }
   return <div className="checkout-page">
     <header className="checkout-header"><Logo /><Link to="/" className="checkout-back"><ArrowLeft size={16} /> Back to shopping</Link></header>
@@ -34,7 +53,8 @@ export default function Checkout() {
           <label className="form-label">Mobile number<div className="phone-input"><span>🇮🇳 +91</span><input autoComplete="tel-national" inputMode="numeric" name="phone" value={form.phone} onChange={update} placeholder="98765 43210" maxLength={12} /></div>{errors.phone && <span className="field-error">{errors.phone}</span>}</label>
           <label className="form-label">Delivery address<textarea autoComplete="street-address" name="address" value={form.address} onChange={update} placeholder="Flat, building, street, landmark..." rows={3} />{errors.address && <span className="field-error">{errors.address}</span>}</label>
           <div className="demo-notice"><ShieldCheck size={18} /><span><b>Just so you know</b><small>This is a demo checkout. No payment is collected and nothing will actually be delivered.</small></span></div>
-          <button className="checkout-button place-order-button" type="submit">Place demo order · ₹{subtotal + delivery} <ArrowRight size={18} /></button>
+          {submitError && <p className="field-error" role="alert">{submitError}</p>}
+          <button className="checkout-button place-order-button" type="submit" disabled={submitting}>{submitting ? 'Placing order…' : `Place demo order · ₹${subtotal + delivery}`} <ArrowRight size={18} /></button>
         </form>
       </section>
       <aside className="order-summary"><span className="section-kicker">YOUR GOOD STUFF</span><h2>Order summary</h2>

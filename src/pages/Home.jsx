@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ChevronRight, SlidersHorizontal } from 'lucide-react';
 import Header from '../components/Header.jsx';
 import Hero from '../components/Hero.jsx';
@@ -6,16 +6,32 @@ import ProductCard from '../components/ProductCard.jsx';
 import Footer from '../components/Footer.jsx';
 import { categories } from '../data/categories.js';
 import { products } from '../data/products.js';
+import { apiRequest } from '../api.js';
 
 export default function Home() {
+  const [catalog, setCatalog] = useState(products);
+  const [catalogError, setCatalogError] = useState('');
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const visibleProducts = useMemo(() => products.filter((product) => {
+  useEffect(() => {
+    const controller = new AbortController();
+    apiRequest('/api/products', { signal: controller.signal })
+      .then(({ products: apiProducts }) => {
+        setCatalog(apiProducts);
+        setCatalogError('');
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') setCatalogError(error.message);
+      });
+    return () => controller.abort();
+  }, []);
+
+  const visibleProducts = useMemo(() => catalog.filter((product) => {
     const matchesCategory = selectedCategory === 'All' || product.category === selectedCategory;
     const query = search.trim().toLowerCase();
     const matchesSearch = !query || product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query);
     return matchesCategory && matchesSearch;
-  }), [search, selectedCategory]);
+  }), [catalog, search, selectedCategory]);
 
   function chooseCategory(name) {
     setSelectedCategory(name);
@@ -49,6 +65,7 @@ export default function Home() {
             <button className={`filter-pill${selectedCategory === 'All' ? ' active' : ''}`} onClick={() => setSelectedCategory('All')}>Everything</button>
             {categories.map((category) => <button key={category.name} className={`filter-pill${selectedCategory === category.name ? ' active' : ''}`} onClick={() => setSelectedCategory(category.name)}>{category.icon} {category.name}</button>)}
           </div>
+          {catalogError && <p className="catalog-error" role="alert">{catalogError} Showing the starter catalogue until the service is available.</p>}
           {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div> :
             <div className="no-results"><span>🧺</span><h3>Nothing on this shelf just yet.</h3><p>Try another search — there’s plenty of good stuff around.</p><button className="primary-button" onClick={() => { setSearch(''); setSelectedCategory('All'); }}>Show me everything</button></div>}
         </section>

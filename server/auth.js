@@ -129,6 +129,7 @@ export function createAuthApp({
   databasePath = DEFAULT_DATABASE_PATH,
   secureCookies = process.env.NODE_ENV === 'production',
   allowedOrigins = DEFAULT_ALLOWED_ORIGINS,
+  routeExtensions = [],
 } = {}) {
   const database = createDatabase(databasePath);
   database.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(Date.now());
@@ -276,6 +277,8 @@ export function createAuthApp({
       .run(name, phone, address, request.authUser.id);
     return response.json({ user: publicUser(findPublicUser.get(request.authUser.id)) });
   });
+
+  for (const registerRoutes of routeExtensions) registerRoutes(app, database);
 
   app.use('/api', (request, response) => response.status(404).json({ error: 'API route not found.' }));
   app.use((error, request, response, next) => {

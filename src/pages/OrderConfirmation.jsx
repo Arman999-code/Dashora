@@ -20,8 +20,8 @@ export default function OrderConfirmation() {
       <h1>Order <em>daydreamed.</em></h1>
       <p className="confirmation-subtitle">That was a lovely little shopping trip, {order.customer.split(' ')[0]}.</p>
       <div className="confirmation-timing"><Clock3 size={19} /><span><b>We’d be at your door in 10 minutes.</b><small>In the real Dashora world, anyway.</small></span></div>
-      <div className="confirmation-order"><div className="confirmation-order-head"><span>DEMO ORDER</span><b>{order.id}</b></div>
-        {order.items.map((item) => <div className="confirmation-line" key={item.id}><span>{item.name} <small>× {item.quantity}</small></span><b>₹{item.price * item.quantity}</b></div>)}
+      <div className="confirmation-order"><div className="confirmation-order-head"><span>DEMO ORDER</span><b>{order.orderNumber}</b></div>
+        {order.items.map((item) => <div className="confirmation-line" key={item.productId}><span>{item.name} <small>× {item.quantity}</small></span><b>₹{item.price * item.quantity}</b></div>)}
         <div className="confirmation-total"><span>Total (demo)</span><b>₹{order.total}</b></div>
         <div className="confirmation-address"><MapPin size={16} /><span>Delivery address<small>{order.address}</small></span></div>
       </div>
