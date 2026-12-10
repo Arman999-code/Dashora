@@ -1,56 +1,67 @@
 # Dashora
 
-Dashora is a responsive quick-commerce demo with an original brand identity and a 10-minute delivery concept. Browse nearby groceries, build a persistent basket, and try a simulated checkout without a backend, payment gateway, or real delivery.
+Dashora is a responsive quick-commerce application for nearby groceries and everyday essentials. The `userauth` feature branch adds local customer registration, sign-in, and profile editing while keeping guest shopping and demo checkout available.
 
 ## Technology
 
 - React, JavaScript, and Vite
+- Express account API with SQLite persistence (`node:sqlite`)
+- Scrypt password hashing and HttpOnly, SameSite session cookies
 - Custom responsive CSS, Lucide icons, and Framer Motion
-- Browser local storage for basket persistence
 
-## Run locally
+## Requirements and local setup
+
+Use Node.js 22.13 or newer. From the project folder:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Create a production build with `npm run build`.
+The dev command starts the API and Vite together. Open the Vite URL printed in the terminal (normally `http://localhost:5173`). Account records and hashed passwords are stored in the ignored local database at `server/data/dashora.sqlite`.
+
+Run the production frontend build with `npm run build`. Run the account API integration tests with `npm test`.
 
 ## Features
 
-- Responsive homepage, delivery location sample, product search, and category filters
-- 24 Indian grocery and everyday products with product imagery and fallback illustrations
-- Persistent basket with quantity controls, free-delivery threshold, and totals in rupees
-- Validated demo checkout and order confirmation; no actual payment or delivery
+- Responsive product catalog, search, categories, and persistent shopping basket
+- Customer registration and sign-in using email and password
+- SQLite-backed account and profile persistence
+- Profile editing for name, Indian mobile number, and delivery address
+- Server-side password hashing; random, expiring sessions stored as hashed tokens in HttpOnly, SameSite cookies
+- Login/registration rate limiting, same-origin checks, input validation, and sign-out
+- Guest shopping, validated demo checkout, and demo order confirmation
 
 ## Project structure
 
 ```text
+server/
+  auth.js         Account API, SQLite schema, password hashing, and sessions
+  auth.test.js    Account API integration tests
+  index.js        Local API server entry point
 src/
-  components/   Shared header, hero, product cards, basket drawer, footer, and logo
-  context/      Persistent basket state
-  data/         Product and category catalog
-  pages/        Home, checkout, and order confirmation
+  components/     Shared storefront and route protection
+  context/        Basket and account state
+  data/           Product and category catalog
+  pages/          Home, sign-in/register, profile, checkout, and confirmation
   App.jsx
   main.jsx
   styles.css
 ```
 
-## MVP limitations
+## Account and deployment notes
 
-The catalog, delivery location, and prices are sample data. Product photographs and web fonts load from Unsplash and Google Fonts; product cards have an illustration fallback if a photograph cannot load. Checkout is a local demonstration only: orders are not saved to a server, and no payment or delivery is initiated. Authentication, live inventory, and delivery tracking are not included.
+This feature is intended for local development and demonstration. Sessions expire after 14 days. The local database is not committed to Git. For deployment, configure `APP_ORIGINS` for the deployed app origin and run behind HTTPS so session cookies use the `Secure` flag. Use a managed database and a production-grade secret/session policy before handling real customers.
 
-## Future development
+Email verification, password reset, social sign-in, account deletion, and production deployment hardening are not included. Checkout remains a demonstration; it does not collect payment or create real deliveries.
 
-Keep future work isolated in feature branches, for example:
+## Branch roadmap
 
-- `feature/user-authentication`
+This work is on `userauth`, based on `main`. Future work can continue in separate branches, for example:
+
 - `feature/backend-api`
 - `feature/admin-dashboard`
 - `feature/order-tracking`
 - `feature/payment-integration`
 - `feature/recommendation-system`
 - `feature/delivery-management`
-
-The MVP uses local catalog data and a focused cart context so that APIs, user accounts, and order services can be introduced later without adding backend infrastructure now.
